@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      #my-button {
+        height: 50px;
+        width: 50px;
+        font-size: 25px;
+      }
+      .odd {
+        background-color: blue;
+      }
+      .even {
+        background-color: brown;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 class="greeting"></h1>
+    <button id="my-button" onclick="pressed();">0</button>
+    <script>
+      let noOfTimes = localStorage.getItem("noOfTimes") || 0;
+      function pressed() {
+        noOfTimes++;
+        localStorage.setItem("noOfTimes", noOfTimes);
+        update();
+      }
+
+      function update() {
+        let button = document.querySelector("#my-button");
+        if (noOfTimes % 2 == 0) {
+          button.classList.remove("odd");
+          button.classList.add("even");
+        } else {
+          button.classList.remove("even");
+          button.classList.add("odd");
+        }
+        button.innerText = noOfTimes;
+      }
+
+      function doGreet(person) {
+        let date = new Date();
+        let hours = date.getHours();
+        console.log(hours);
+        let heading = document.querySelector(".greeting");
+        if (hours > 5 && hours < 12) {
+          heading.innerText = `Good Morning ${person}`;
+        } else if (hours >= 12 && hours <= 17) {
+          heading.innerText = `Good Afternoon ${person}`;
+        } else if (hours > 17 && hours <= 20) {
+          heading.innerText = `Good evening ${person}`;
+        } else if (hours > 20 && hours <= 24) {
+          heading.innerText = `Goood Night ${person}`;
+        }
+      }
+      doGreet("Ashmitaaa");
+
+      let arr = [1, 2, 3, 4, 5, 6, 7, 8];
+      console.log(arr);
+      console.log(arr.length);
+      console.log(arr.pop());
+      console.log(arr);
+      arr.push(12);
+      console.log(arr);
+
+      let arr1 = [5, 6];
+      arr1.push(7);
+      arr1.unshift(4);
+      console.log(arr1);
+
+      function print(arr1, position) {
+        return arr1[position - 1];
+      }
+      console.log(print(arr1, 2));
+
+      function copyArr(arr1) {
+        return arr1.slice(0, 4);
+      }
+      copyarr = arr1;
+      copy = copyArr(arr1);
+      copyarr[0] = "ashmita";
+      console.log(copyarr);
+      copy[0] = null;
+      console.log(copy);
+      console.log(arr1);
+
+      function isPrime(num) {
+        for (let i = 2; i < num; i++) {
+          if (num % i === 0) {
+            return false;
+          }
+        }
+        return true;
+      }
+
+      let num = 2;
+      let i = 0;
+      while (i < 5) {
+        if (isPrime(num)) {
+          console.log(num);
+          i++;
+        }
+        num++;
+      }
+
+      let sum = function (num1, num2) {
+        return num1 + num2;
+      };
+      let sumThreeno = function (num1, num2, num3, sumOfTwo) {
+        let sum1 = sumOfTwo(num1 , num2);
+        return sumOfTwo(sum1, num3);
+      };
+      console.log(sumThreeno(1,2,3,sum));
+    </script>
+  </body>
+</html>

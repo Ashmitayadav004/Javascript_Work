@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Variables</title>
+  </head>
+
+  <body>
+    <p id="name-display"></p>
+    <div class="my-div">This is div</div>
+
+    <script>
+      let button = document.createElement('Button');
+      button.innerText='Click Mee';
+      document.querySelector('.my-div').appendChild(button); 
+
+
+      let mesg = "Hello Friends";
+      console.log("hello friends");
+      console.log(mesg);
+
+      let bagSum = `Your final Myntra Sum is ₹${Math.round(
+        15999 -
+          (10 / 100) * 15599 -
+          272 +
+          ((2499 - (41 / 100) * 2499 - 29 + 25 + 20) * 118) / 100
+      )}`;
+      console.log(bagSum);
+
+      const myName = "Ashmita";
+      console.log(myName);
+      document.querySelector("#name-display").innerText = myName;
+
+      console.log(eval("2+3+5+9"));
+
+      let age = 65;
+      let gender = "female";
+      let finalDiscount;
+      if (age <= 5) {
+        finalDiscount = 100;
+      } else if (gender === "female") {
+        finalDiscount = 50;
+      } else if (age <= 8) {
+        finalDiscount = 50;
+      } else if (age >= 65) {
+        finalDiscount = 30;
+      } else {
+        finalDiscount = 0;
+      }
+      console.log(`Your final discount is ${finalDiscount}`);
+
+      let agee = 23;
+      function printAge() {
+        console.log(`Your age is ${agee}`);
+      }
+      printAge();
+      agee = 3;
+      printAge();
+      agee = 4;
+      printAge();
+
+      let age1 = 21;
+      function print() {
+        let status;
+        if (age < 18) {
+          status = "You can not drive";
+        } else {
+          status = "YOu can drive";
+        }
+        return status;
+      }
+      console.log(print());
+
+      let num;
+      function odd(num) {
+        if (num % 2 == 0) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      console.log(odd(23));
+
+      let num1;
+      let num2;
+      function larger(num1, num2) {
+        if (num1 > num2) {
+          return num1;
+        } else {
+          return num2;
+        }
+      }
+      console.log(larger(23, 34));
+
+      let cel;
+      function convert(cel) {
+        return (9 / 5) * cel + 32;
+      }
+      console.log(convert(34));
+
+      let product = {
+        company: "Abc",
+        age: 23,
+        name: "ASH",
+        display: function () {
+          console.log(`Your product price is ${product.age}`);
+        },
+      };
+      console.log(product);
+      console.log(product.name);
+      console.log(product["name"]);
+      product.name = "Fish";
+      console.log(product);
+      product.display();
+
+      console.log("My name is ashmita".toUpperCase());
+
+      let x = {
+        num: 5,
+      };
+      let y = x;
+      console.log(`value of x : ${x.num} and y : ${y.num}`);
+      x.num = 9;
+      console.log(`value of x : ${x.num} and y : ${y.num}`);
+
+      let product1={
+        name : 'Jeans',
+        size :'S',
+        fit : 'Slim Fit',
+
+      };
+ console.log(product1);
+      let copy = product1;
+     
+      copy.size ='M';
+      console.log(copy);
+      console.log(product1);
+
+      let {size,name}=product1;
+      console.log(size);
+      console.log(name);
+      
+      let str = JSON.stringify(product1);
+      console.log(str);
+      let back = JSON.parse(str);
+      console.log(back);
+
+      let myDate = new Date();;
+      console.log(myDate);
+
+      
+    </script>
+  </body>
+</html>

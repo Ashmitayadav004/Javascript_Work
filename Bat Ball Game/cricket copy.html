@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bat Ball Stump</title>
+    <link rel="stylesheet" href="cricket.css" />
+  </head>
+
+  <body>
+    <h1 id="head">Bat Ball Stump Game</h1>
+
+    <button class="button"
+      onclick="
+        console.log('You have chosen Bat');
+        let computerChoice = generateComputerChoice();
+        let resultMsg = getResult('Bat', computerChoice);
+        showResult('Bat', computerChoice, resultMsg);
+      "
+    >
+      <img src="bat.jpg" alt="bat" class="choice-image" />
+    </button>
+    <button  class="button"
+      onclick="
+        console.log('You have chosen Ball');
+         computerChoice = generateComputerChoice();
+         resultMsg = getResult('Ball', computerChoice);
+        showResult('Ball', computerChoice, resultMsg);
+      "
+    >
+      <img src="ball.jpg" alt="ball" class="choice-image" />
+    </button>
+    <button class="button"
+      onclick="
+        console.log('You have chosen Stump');
+         computerChoice = generateComputerChoice();
+         resultMsg = getResult('Stump', computerChoice);
+        showResult('Stump', computerChoice, resultMsg);
+      "
+    >
+      <img src="stump.png" alt="stump" class="choice-image" />
+    </button>
+    <br /><button class="reset" onclick="resetGame()">Reset</button>
+
+    <h3 id="user-move"></h3>
+    <h3 id="computer-move"></h3>
+    <h3 id="result"></h3>
+    <h3 id="score"></h3>
+    <script src="cricket.js"></script>
+  </body>
+</html>
